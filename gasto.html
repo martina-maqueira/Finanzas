@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="theme-color" content="#F4EEE6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Identidad "Arena" (misma familia visual que EVORA). Colores de categorías = planilla. */
+  :root{
+    color-scheme: light;
+    --bg:#F4EEE6; --surface:#FFFCF7; --s2:#F7F1E8; --s3:#EDE4D8;
+    --border:rgba(46,40,36,.09); --border-strong:rgba(46,40,36,.18);
+    --txt:#2E2824; --sec:#5C524A; --muted:#8C8074; --on-dark:#FFFCF7;
+    --accent:#C98B5E; --accent-ink:#A9714A; --chocolate:#5B3A29;
+    --good:#4F8A63; --good-soft:rgba(127,169,139,.2);
+    --bad:#B5574B; --bad-soft:rgba(201,138,128,.18);
+    --shadow:0 1px 2px rgba(60,40,20,.04), 0 8px 24px rgba(60,40,20,.06);
+    --display:'Instrument Serif',Georgia,serif;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  html{background:var(--bg)}
+  body{margin:0; background:var(--bg); color:var(--txt); font-family:'Manrope','Segoe UI',system-ui,-apple-system,sans-serif; -webkit-font-smoothing:antialiased}
+  main{max-width:480px; margin:0 auto; padding:calc(18px + env(safe-area-inset-top)) 18px calc(110px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:8px}
+
+  header{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:6px}
+  .eyebrow{font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-ink); margin:0 0 6px}
+  h1{font-family:var(--display); font-size:40px; font-weight:400; line-height:1; letter-spacing:.01em; color:var(--chocolate); margin:0}
+  h1::after{content:"."; color:var(--accent)}
+  .btn{font:inherit; font-size:12.5px; font-weight:700; color:var(--txt); background:var(--surface); border:1px solid var(--border); border-radius:11px; padding:8px 12px; text-decoration:none; white-space:nowrap; min-height:36px; display:inline-flex; align-items:center; box-shadow:var(--shadow)}
+
+  .lbl{font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-top:14px}
+  .monto{display:flex; align-items:baseline; gap:6px; background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:14px 18px; box-shadow:var(--shadow); transition:border-color .15s}
+  .monto:focus-within{border-color:var(--accent)}
+  .monto span{font-family:var(--display); font-size:32px; color:var(--muted)}
+  .monto input{border:none; outline:none; background:transparent; font:inherit; font-size:38px; font-weight:700; letter-spacing:-0.02em; color:var(--txt); width:100%; min-width:0; font-variant-numeric:tabular-nums}
+  .monto input::placeholder{color:var(--s3)}
+  .mes{font-size:12px; color:var(--muted); margin:2px 2px 0}
+
+  input[type=text], input[type=date]{width:100%; font:inherit; font-size:16px; color:var(--txt); background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:13px 14px; outline:none; transition:border-color .15s}
+  input[type=text]:focus, input[type=date]:focus{border-color:var(--accent)}
+  input::placeholder{color:var(--muted)}
+
+  .chips{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
+  .chip{font:inherit; font-size:14px; font-weight:600; color:var(--sec); background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px; cursor:pointer; display:flex; align-items:center; gap:10px; text-align:left; min-height:46px; transition:background .12s, color .12s, border-color .12s}
+  .chip .dot{width:13px; height:13px; border-radius:50%; flex:none; box-shadow:inset 0 0 0 1px rgba(46,40,36,.14)}
+  .chip{color:var(--txt); border-color:color-mix(in srgb, var(--c, #9A8F84) 45%, transparent)}
+  .chip.on{font-weight:700; border-color:var(--chocolate); box-shadow:0 0 0 1.5px var(--chocolate), 0 6px 16px rgba(60,40,20,.12)}
+  .chip:active{transform:scale(.98)}
+  #tarjetas{grid-template-columns:repeat(3,1fr); margin-top:8px}
+  #tarjetas .chip{justify-content:center; padding:10px 6px; font-size:13px}
+
+  .seg{display:grid; grid-template-columns:1fr 1fr; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:4px; gap:4px}
+  .seg button{font:inherit; font-size:14px; font-weight:700; border:none; border-radius:9px; padding:11px; background:transparent; color:var(--muted); cursor:pointer}
+  .seg button.on{background:var(--txt); color:var(--on-dark)}
+
+  details{margin-top:12px}
+  summary{font-size:13px; font-weight:600; color:var(--sec); cursor:pointer; padding:6px 0; list-style:none; display:flex; align-items:center; gap:8px}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:""; width:6px; height:6px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(-45deg); transition:transform .15s}
+  details[open] > summary::before{transform:rotate(45deg)}
+  summary b{color:var(--txt); font-weight:700}
+  details input{margin-top:8px}
+
+  .bar{position:fixed; left:0; right:0; bottom:0; padding:12px 18px calc(12px + env(safe-area-inset-bottom)); background:linear-gradient(to top, var(--bg) 70%, rgba(244,238,230,0)); z-index:10}
+  .primary{display:block; width:100%; max-width:444px; margin:0 auto; font:inherit; font-size:16px; font-weight:700; border:none; border-radius:14px; padding:16px; background:var(--chocolate); color:var(--on-dark); cursor:pointer; box-shadow:0 8px 20px rgba(91,58,41,.22)}
+  .primary:active{transform:scale(.99)}
+  .primary:disabled{opacity:.5}
+
+  .msg{border-radius:12px; padding:12px 14px; font-size:14px; line-height:1.45; margin-top:12px; border:1px solid transparent}
+  .msg.ok{background:var(--good-soft); color:var(--good); border-color:rgba(79,138,99,.25)}
+  .msg.err{background:var(--bad-soft); color:var(--bad); border-color:rgba(181,87,75,.25)}
+  .msg b{color:var(--txt)}
+  h2{font-family:var(--display); font-size:20px; font-weight:400; color:var(--txt); margin:22px 0 4px}
+  ul{list-style:none; margin:0; padding:0}
+  li{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px 0; border-bottom:1px dashed var(--border-strong); font-size:14px}
+  li .d{color:var(--sec); min-width:0; overflow-wrap:anywhere; display:flex; align-items:center; gap:8px}
+  li .d .dot{width:8px; height:8px; border-radius:50%; flex:none; box-shadow:inset 0 0 0 1px rgba(46,40,36,.14)}
+  li .a{font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums}
+/* ===== Celular: más compacto y parejo ===== */
+  main{gap:6px; padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+  .lbl{margin-top:16px}
+  .lbl .opt{font-weight:600; letter-spacing:0; text-transform:none; color:var(--muted); opacity:.8}
+  .monto{align-items:center; justify-content:center; padding:10px 18px; border-radius:16px; position:relative}
+  .monto span{font-size:30px; line-height:1}
+  .monto input{font-size:44px; text-align:center; width:auto; flex:1; max-width:100%; padding:4px 0}
+  .monto span{position:absolute; left:18px}
+  .mes{text-align:center; font-size:11.5px; margin-top:4px}
+  #cats{display:flex; flex-wrap:wrap; gap:8px}
+  #cats .chip{min-height:42px; padding:9px 14px 9px 12px; border-radius:999px; font-size:14px; gap:8px; flex:1 1 auto; justify-content:center}
+  #cats .chip .dot{width:11px; height:11px}
+  #tarjetas{margin-top:8px}
+  #tarjetas .chip{min-height:40px; border-radius:999px}
+  .seg{border-radius:14px}
+  .bar{padding-top:18px; background:linear-gradient(to top, var(--bg) 62%, rgba(244,238,230,0))}
+  details{margin-top:10px}
+  .monto{padding:4px 16px; border-radius:14px}
+  .monto span{font-size:24px; left:16px}
+  .monto input{font-size:32px; padding:2px 0}
+  .lbl{margin-top:12px}
+  header{margin-bottom:0}
+  h1{font-size:36px}
+  #cats .chip{min-height:40px}
+  #tarjetas{gap:6px}
+  #tarjetas .chip{white-space:nowrap; font-size:12.5px; padding:10px 6px; gap:6px}
+  #tarjetas .chip .dot{width:10px; height:10px}
+  @media (max-width:360px){ #cats .chip{font-size:13px; padding:8px 12px 8px 10px} .monto input{font-size:28px} }
+</style>
+<title>Cargar gasto</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" type="image/png" href="icono-gasto-192.png">
+<link rel="apple-touch-icon" href="icono-gasto-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gasto">
+<meta name="theme-color" content="#f3ede4">
+<link rel="manifest" href="gasto.webmanifest">
+<script>
+/* Conexión con tu planilla (Apps Script). La clave se guarda solo en este dispositivo. */
+var API_URL = "https://script.google.com/macros/s/AKfycbwVMWgW-0lRL3tC2cI55BmT_TRckTf3yBDJ-yeuYGjcqzDHHt1295TdXgni9Mb69xdZ/exec";
+(function(){
+  var K = "finanzas_clave";
+  var m = location.hash.match(/clave=([^&]+)/);
+  if (m) { try { localStorage.setItem(K, decodeURIComponent(m[1]).trim()); } catch(e){} history.replaceState(null, "", location.pathname + location.search); }
+  function clave(){
+    var c = null; try { c = localStorage.getItem(K); } catch(e){}
+    if (!c) { c = (prompt("Escribí la clave de tu app de finanzas") || "").trim(); if (c) try { localStorage.setItem(K, c); } catch(e){} }
+    return c;
+  }
+  function runner(ok, fail){
+    return new Proxy({}, { get: function(_, fn){
+      if (fn === "withSuccessHandler") return function(f){ return runner(f, fail); };
+      if (fn === "withFailureHandler") return function(f){ return runner(ok, f); };
+      return function(){
+        var args = Array.prototype.slice.call(arguments);
+        fetch(API_URL, { method: "POST", body: JSON.stringify({ clave: clave(), fn: fn, args: args }) })
+          .then(function(r){ return r.json(); })
+          .then(function(j){
+            if (j.ok) { if (ok) ok(j.r); return; }
+            if (/clave/i.test(j.error)) { try { localStorage.removeItem(K); } catch(e){} }
+            if (fail) fail(new Error(j.error));
+          })
+          .catch(function(){ if (fail) fail(new Error("No me pude conectar con tu planilla. Revisá internet.")); });
+      };
+    }});
+  }
+  window.google = { script: { run: runner(null, null) } };
+})();
+</script>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <p class="eyebrow">Control de gastos</p>
+      <h1>Cargar gasto</h1>
+    </div>
+    <a class="btn" href="index.html" target="_self">Dashboard</a>
+  </header>
+
+  <div class="lbl">Monto</div>
+  <div class="monto"><span>$</span><input id="monto" type="number" inputmode="decimal" step="any" placeholder="0" autofocus></div>
+  <p class="mes" id="mesTxt"></p>
+
+  <div class="lbl">Categoría</div>
+  <div class="chips" id="cats"></div>
+
+  <div class="lbl">¿Cómo pagaste?</div>
+  <div class="seg" id="medio">
+    <button type="button" data-m="efectivo" class="on">Efectivo / MP</button>
+    <button type="button" data-m="tarjeta">Tarjeta</button>
+  </div>
+  <div class="chips" id="tarjetas" hidden></div>
+
+  <div class="lbl">Detalle <span class="opt">(opcional)</span></div>
+  <input id="detalle" type="text" placeholder="Ej: verdulería, nafta, regalo…" autocomplete="off">
+
+  <details>
+    <summary>Fecha: <b id="fechaTxt">hoy</b></summary>
+    <input id="fecha" type="date">
+  </details>
+
+  <div id="msg" class="msg" hidden></div>
+
+  <section id="recientes" hidden>
+    <h2>Cargados recién</h2>
+    <ul id="lista"></ul>
+  </section>
+</main>
+
+<div class="bar"><button id="guardar" class="primary" type="button">Guardar gasto</button></div>
+
+<script>
+  var OPC = {"categorias": ["Alimentos", "Gastos varios", "Gastos mios", "Departamento", "Gastos fijos", "Gastos auto", "Tarjeta"], "tarjetas": ["Santander", "Mercado Pago", "Provincia"], "meses": ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]};
+  // Mismos colores que las categorías de la planilla
+  var COLORES = {
+    'alimentos':'#ffe5a0', 'gastos varios':'#e6cff2', 'gastos mios':'#ffcfc9', 'departamento':'#ffc8aa',
+    'gastos fijos':'#bfe1f6', 'gastos auto':'#753800', 'tarjeta':'#d4edbc', 'vacaciones':'#9fd8cf'
+  };
+  var COLOR_TARJ = { 'santander':'#C9443B', 'mercado pago':'#E0A92E', 'provincia':'#4C9A6A' };
+  var estado = { categoria:null, medio:'efectivo', tarjeta:OPC.tarjetas[0] };
+
+  function $(id){ return document.getElementById(id); }
+  function plata(n){ n = Math.round(Number(n)||0); return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
+  function hoyISO(){ var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
+  function textoSobre(hex){
+    var c = hex.replace('#',''); var r = parseInt(c.substr(0,2),16), g = parseInt(c.substr(2,2),16), b = parseInt(c.substr(4,2),16);
+    return (0.299*r + 0.587*g + 0.114*b) > 150 ? '#2E2824' : '#FFFCF7';
+  }
+
+  function chips(cont, items, colores, getSel, onPick){
+    cont.innerHTML = '';
+    items.forEach(function(it){
+      var col = colores[it.toLowerCase()] || '#9A8F84', on = getSel() === it;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip' + (on ? ' on' : '');
+      var d = document.createElement('span'); d.className = 'dot'; d.style.background = col;
+      b.appendChild(d); b.appendChild(document.createTextNode(it));
+      b.style.setProperty('--c', col);
+      if (on){ b.style.background = col; b.style.color = textoSobre(col); d.style.background = textoSobre(col); d.style.opacity = '.55'; }
+      else { b.style.background = 'color-mix(in srgb, ' + col + ' 26%, #FFFCF7)'; }
+      b.onclick = function(){ onPick(it); chips(cont, items, colores, getSel, onPick); };
+      cont.appendChild(b);
+    });
+  }
+  function pintarCats(){ chips($('cats'), OPC.categorias.filter(function(c){ return !/^tarjeta$/i.test(c); }), COLORES, function(){ return estado.categoria; }, function(c){ estado.categoria = c; }); }
+  function pintarTarjetas(){ chips($('tarjetas'), OPC.tarjetas, COLOR_TARJ, function(){ return estado.tarjeta; }, function(t){ estado.tarjeta = t; }); }
+
+  function actualizarMes(){
+    var v = $('fecha').value || hoyISO();
+    var p = v.split('-').map(Number);
+    $('mesTxt').textContent = 'Se guarda en la hoja de ' + OPC.meses[p[1]-1] + '.';
+    $('fechaTxt').textContent = v === hoyISO() ? 'hoy' : (p[2] + '/' + p[1]);
+  }
+
+  document.querySelectorAll('#medio button').forEach(function(b){
+    b.onclick = function(){
+      estado.medio = b.dataset.m;
+      document.querySelectorAll('#medio button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      $('tarjetas').hidden = estado.medio !== 'tarjeta';
+    };
+  });
+
+  function mensaje(tipo, html){ var m = $('msg'); m.className = 'msg ' + tipo; m.innerHTML = html; m.hidden = false; m.scrollIntoView({ block:'nearest', behavior:'smooth' }); }
+
+  $('guardar').onclick = function(){
+    var monto = $('monto').value;
+    if (!(Number(monto) > 0)) { mensaje('err', 'Poné un monto.'); $('monto').focus(); return; }
+    if (!estado.categoria) { mensaje('err', 'Elegí una categoría.'); return; }
+    var datos = {
+      monto: monto, categoria: estado.categoria, detalle: $('detalle').value,
+      medio: estado.medio, tarjeta: estado.medio === 'tarjeta' ? estado.tarjeta : '',
+      fecha: $('fecha').value || hoyISO()
+    };
+    var btn = $('guardar'); btn.disabled = true; btn.textContent = 'Guardando…';
+    google.script.run
+      .withSuccessHandler(function(r){
+        btn.disabled = false; btn.textContent = 'Guardar gasto';
+        var txt = 'Guardado en <b>' + r.hoja + '</b>' + (r.conTarjeta ? ' (columna Tarjeta)' : '') + '.';
+        if (r.totalCategoria != null && !r.conTarjeta) txt += '<br>' + r.categoria + ' este mes: <b>' + plata(r.totalCategoria) + '</b>';
+        mensaje('ok', txt);
+        var li = document.createElement('li');
+        var d = document.createElement('span'); d.className = 'd';
+        var dot = document.createElement('span'); dot.className = 'dot'; dot.style.background = COLORES[datos.categoria.toLowerCase()] || '#9A8F84';
+        d.appendChild(dot);
+        d.appendChild(document.createTextNode((datos.detalle || datos.categoria) + (datos.tarjeta ? ' · ' + datos.tarjeta : '')));
+        var a = document.createElement('span'); a.className = 'a'; a.textContent = plata(datos.monto);
+        li.appendChild(d); li.appendChild(a);
+        $('lista').insertBefore(li, $('lista').firstChild); $('recientes').hidden = false;
+        $('monto').value = ''; $('detalle').value = ''; estado.categoria = null; pintarCats(); $('monto').focus();
+      })
+      .withFailureHandler(function(e){
+        btn.disabled = false; btn.textContent = 'Guardar gasto';
+        mensaje('err', (e && e.message) ? e.message : 'No se pudo guardar. Probá de nuevo.');
+      })
+      .guardarGasto(datos);
+  };
+
+  $('fecha').value = hoyISO();
+  $('fecha').onchange = actualizarMes;
+  pintarCats(); pintarTarjetas(); actualizarMes();
+</script>
+</body>
+</html>
