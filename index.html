@@ -11,14 +11,22 @@
 <meta name="apple-mobile-web-app-title" content="Finanzas">
 <meta name="theme-color" content="#F4EEE6">
 <link rel="manifest" href="finanzas.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=block" rel="stylesheet">
 <style>
-  html,body{margin:0;height:100%;background:#F4EEE6;color:#8C8074;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  body{display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#F4EEE6}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18vh 24px 0;box-sizing:border-box;text-align:center;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#8C8074}
+  .marca{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(52px,16vw,84px);line-height:1;letter-spacing:.01em;color:#5B3A29;margin:0}
+  .marca span{color:#C98B5E}
+  #msg{margin:16px 0 0;animation:latido 1.6s ease-in-out infinite}
+  @keyframes latido{50%{opacity:.45}}
   a{color:#9A714A}
 </style>
 <script src="conexion.js"></script>
 </head>
 <body>
+<h1 class="marca">Finanzas<span>.</span></h1>
 <p id="msg">Cargando…</p>
 <script>abrirPagina("Dashboard", "<link rel=\"icon\" type=\"image/png\" href=\"icono-finanzas-192.png\">\n<link rel=\"apple-touch-icon\" href=\"icono-finanzas-180.png\">\n<meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n<meta name=\"mobile-web-app-capable\" content=\"yes\">\n<meta name=\"apple-mobile-web-app-title\" content=\"Finanzas\">\n<meta name=\"theme-color\" content=\"#F4EEE6\">\n<link rel=\"manifest\" href=\"finanzas.webmanifest\">\n");</script>
 </body>
